@@ -1,3 +1,12 @@
+For 0.2.0 Beta, Open a command shell,
+
+1. WinDrvInstaller.exe -i for installing.
+2. WinDrvInstaller.exe -u for removing.
+If you are using Windows vista/Windows7, make sure "Run as administrator"
+[[http://virtualmonitor.github.io/images/RunAsAdmin.png]]
+
+For 32bit version, we did not sign the driver, please ignore signature warning, just click "Continue Anyway".
+
 [Install Driver on windows XP or later](#InstallDriverOnWindows)
 
 [Install Driver on 2000](#InstallDriverOnWindows2000)
@@ -6,6 +15,9 @@
 
 ### <a name="InstallDriverOnWindows"></a>
 #### Run WinDrvInstaller.exe, for Windows 7 you have to Run as administrator ####
+[[http://virtualmonitor.github.io/images/Install_Step11.PNG]]
+
+For 64bit version, Windows will refuse to load and run the driver without signature. and fortunately ReactOS can help us sign the 64bit version.
 
 ### <a name="InstallDriverOnWindows1"></a>
 ![Click Have Disk](/images/Install_Step6.PNG "Click Have Disk")
