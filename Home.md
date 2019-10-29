@@ -1,6 +1,6 @@
 [What is VirtualMonitor](What-is-VirtualMonitor)
 
-[Build Instructions](build_instructions)
+[Build Instructions](Build-Instructions)
 
 [Install and UnInstall](install_uninstall)
 
