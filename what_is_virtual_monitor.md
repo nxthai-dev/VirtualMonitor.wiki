@@ -1,72 +1,40 @@
-[Build on windows](#Build on windows)
+VirtualMonitor is a cross-platform opensource software, it allows you to use compute, tablet, smartphone as a second monitor for your primary computer. The following snapshot is an example of using IPad as a second monitor. 
+![Ipad As 2nd Monitor](http://virtualmonitor.github.io/images/IpadAs2ndMonitor.png "Ipad As 2nd Monitor")
 
-[Build on Linux](#Build on Linux)
+No extra app needed on your IPad. just run your web browser with HTLM5 support or with Java applet support. So it can be used to support many devices easily.
 
-### Build on windows ###
-#### Windows build prerequisites ####
-1. Install Visual C++ 2010 Express. if you have full edition, that is great. or you can download free Express edition. Click [here](#NoVS2010), If you have other version of Visual C++, instead of 2010.
-[http://www.microsoft.com/express/downloads](http://www.microsoft.com/express/downloads)
+ VirtualMonitor consists following components:
 
-2. Microsoft .NET Framework 4
-[http://www.microsoft.com/en-us/download/details.aspx?id=17718](http://www.microsoft.com/en-us/download/details.aspx?id=17718)
+### Kernel mode driver ###
 
-3. Windows Platform SDK v7.1
-[http://www.microsoft.com/en-us/download/details.aspx?id=8279](http://www.microsoft.com/en-us/download/details.aspx?id=8279)
+Kernel mode driver will Create a Virtual Monitor device in Operating System, it act as a real monitor, it receving pixels content from OS,
+then save those pixels to it own framebuffer.
+Driver is a OS dependent component. We have to write diferent driver for diferent OS.
+currently, There is only XPDM driver implemented for windows.
 
-4. Windows Driver Development Kit (WDK) v7.1.
-[http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11800](http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11800)
+### User mode daemon ###
+User mode daemon consists two major components:
 
-5. Install Microsoft Visual C++ 2010 Service Pack 1
-[http://www.microsoft.com/downloads/en/details.aspx?FamilyID=689655b4-c55d-4f9b-9665-2c547e637b70](http://www.microsoft.com/downloads/en/details.aspx?FamilyID=689655b4-c55d-4f9b-9665-2c547e637b70)
+1. Driver interface. Comunicate with driver, to read dirty pixels, change resolution. etc.
+2. VNC Server comunicate with "VNC Client", update those dirty pixels data to those device. VirtualMonitor use [libvncserver](http://libvncserver.sourceforge.net)
 
-6. Install Microsoft Visual Studio 2010 Service Pack 1.
-[http://www.microsoft.com/downloads/en/details.aspx?FamilyID=75568aa6-8107-475d-948a-ef22627e57a5](http://www.microsoft.com/downloads/en/details.aspx?FamilyID=75568aa6-8107-475d-948a-ef22627e57a5)
+Cross-platform is one of the aim of VirtualMonitor. Driver and Driver interface which comunicate to User mode daemon are platform dependent, but all of other code are platform independent. Curently, only a XPDM driver implemented for windows, If you run VirtualMonitor on Linux. there is no VirtualMonitor driver. "Dummy" driver interface will handle this case. It will not comunicate with real driver, it just generate some random dirty pixels data. it works like this:
 
-7. LibJpeg-turbo, I am using 1.3. download libjpeg-turbo-1.3.0-vc64.exe for 64bit, libjpeg-turbo-1.3.0-vc.exe for 32bit. if you just want build driver only, then you do not need LibJpeg-turbo.
-[http://sourceforge.net/projects/libjpeg-turbo/files](http://sourceforge.net/projects/libjpeg-turbo/files)
+![VirtualMonitor On Linux](http://virtualmonitor.github.io/images/VirtualMonitorOnLinux.png "VirtualMonitor On Linux")
 
-#### Windows build ####
-1. Change to the root directory and execute our configure script to setup your build environment(suppose libjpeg-turbo installed to c:\libjpeg-turbo): cscript configure.vbs --with-libjpeg=c:\libjpeg-turbo. if you just want build driver only, you do not need LibJpeg, just enter: cscript configure.vbs --driver-only
+If you look into Dummy Driver interface, you will found it has only few codes and very easy to understand. The purpose of Dummy Driver interface is: Provide a skeleton to show how to comunicate with user mode daemon. So if you want to develop a VirtualMonitor driver for Linux or other platform, then you can focus on the driver side, once your driver works, you can integrate your driver to VirtualMonitor based on Dummy Driver interface.
 
-2. Change to the root directory of the sources and enter our build shell environment: env.bat
+VirtualMonitor is still in the development stage, the source code is based on [VirtualBox](http://www.virtualbox.org). Why using [VirtualBox](http://www.virtualbox.org). it is great cross-platform opensource software. right now I am only one developper. I have to reuse opensource as possible as I can. And also I hope I can contribute to opensource. VirtualBox has some Guest Addition drivers, one of them is display driver. this driver will create virtual display adapter. When guest OS request to draw something on screen. this driver will store the content. and update dirty pixels data through Guest Host Share Memory Mechanism. I ported this driver works on host OS. and send out dirty pixels to another device through network. right now, still lots of unused code in the source tree. I will cleanup later.
 
-3. To build a release package, type kmk. This produces the binaries in out\win.x86\release\bin. If you want to build a debug version, enter kmk KBUILD_TYPE=debug. if you want build 64bit version. enter kmk KBUILD_TARGET_ARCH=amd64
-### <a name="NoVS2010"></a>
-#### I want use other Virtual C++ instead of 2010. ####
-configure.vbs will output two files: AutoConfig.kmk containing information where to find the tools on your system and env.bat, a batch file to setup your environment for building. So you have two choices.
+If anyone interesting in VirtualMonitor, Please join me. lets develop a usefull cross-platform opensource software.
 
-1. Change configure.vbs to make it can detect your Visual C++ correctly.
-
-2. Do not run cscript configure.vbs, and manully edit AutoConfig.kmk and env.bat. here is the example of AutoConfig.kmk and evn.bat:
-
- AutoConfig.kmk
-
-        # -*- Makefile -*-
-        #
-        # Build configuration generated by cscript configure.vbs --with-libjpeg=c:\libjpeg-turbo64
-        #
-        VBOX_OSE := 1
-        PATH_SDK_WINDDK71     := C:/WinDDK/7600.16385.1
-        VBOX_WITH_WDDM_W8     :=
-        PATH_TOOL_VCC100      := C:/PROGRA~1/MICROS~2.0/VC
-        PATH_TOOL_VCC100X86   := $(PATH_TOOL_VCC100)
-        PATH_TOOL_VCC100AMD64 := $(PATH_TOOL_VCC100)
-        PATH_SDK_WINPSDK71    := C:/PROGRA~1/MICROS~3/Windows/v7.1
-        VBOX_WINPSDK          := WINPSDK71
-        VBOX_WITH_OPEN_WATCOM :=
-        PATH_SDK_LIBJPEG       := C:/libjpeg-turbo64
-
- evn.bat
-
-        @echo off
-        rem
-        rem Environment setup script generated by cscript configure.vbs --with-libjpeg=c:\libjpeg-turbo64
-        rem
-        set KBUILD_PATH=C:/dev/MyVbox/kBuild
-        set PATH=C:/dev/MyVbox/kBuild/bin/win.x86;%PATH%
-        set PATH=%PATH%;C:\Program Files\Microsoft Visual Studio 10.0/Common7/IDE;
-        set PATH=%PATH%;C:/PROGRA~1/MICROS~2.0/VC/bin;
-        set PATH=%PATH%;C:\dev\MyVbox/tools/win.x86/bin;
-
-
-### Build on Linux ###
+1. Develop WDDM driver for Windows 7, Windows 8. Current XPDM can work on Windows 7 with Non-Aero mode, the Aero Glass interface will not working. I tested it on  32bit version windows7, it is works. for 64bit window7, it isn't work, as we didn't have driver signature. windows will refuse to run this driver.
+2. Develop driver for Linux
+3. Current code only support 1 client. Change VNCDisplay.cpp to support mutiple client.
+4. enhance current XPDM driver, Create mutiple Virtual Monitor Object, then we can extend destop to more than 1 device. VideoPortCreateSecondaryDisplay
+5. Build a Installer(.msi file) for Windows. and automatic install driver.
+6. Sign XPDM. hope [ReactOS](http://reactos.org) can help on this.
+7. Testing, report and fix bugs,
+8. Make VirtualMonitor works with USB, not through networking. Using [LibUSB](http://www.libusb.org/)?
+9. Any other idea or suggestion.
+10. code cleanup
