@@ -1,4 +1,4 @@
-[What is VirtualMonitor](what_is_virtual_monitor)
+[What is VirtualMonitor](What is VirtualMonitor)
 
 [Build Instructions](build_instructions)
 
