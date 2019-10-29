@@ -1,6 +1,6 @@
-[Build on windows](#Build on windows)
+[Build on windows](#Build-on-windows)
 
-[Build on Linux](#Build on Linux)
+[Build on Linux](#Build-on-Linux)
 
 ### Build on windows ###
 #### Windows build prerequisites ####
