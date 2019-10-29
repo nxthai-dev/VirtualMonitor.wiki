@@ -1,6 +1,5 @@
 VirtualMonitor is a cross-platform opensource software, it allows you to use compute, tablet, smartphone as a second monitor for your primary computer. The following snapshot is an example of using IPad as a second monitor. 
-
-![Ipad As 2nd Monitor](http://virtualmonitor.github.io/images/IpadAs2ndMonitor.png "Ipad As 2nd Monitor")
+![Ipad As 2nd Monitor](../images/IpadAs2ndMonitor.png "Ipad As 2nd Monitor")
 
 No extra app needed on your IPad. just run your web browser with HTLM5 support or with Java applet support. So it can be used to support many devices easily.
 
@@ -21,7 +20,7 @@ User mode daemon consists two major components:
 
 Cross-platform is one of the aim of VirtualMonitor. Driver and Driver interface which comunicate to User mode daemon are platform dependent, but all of other code are platform independent. Curently, only a XPDM driver implemented for windows, If you run VirtualMonitor on Linux. there is no VirtualMonitor driver. "Dummy" driver interface will handle this case. It will not comunicate with real driver, it just generate some random dirty pixels data. it works like this:
 
-![VirtualMonitor On Linux](http://virtualmonitor.github.io/images/VirtualMonitorOnLinux.png "VirtualMonitor On Linux")
+![VirtualMonitor On Linux](../images/VirtualMonitorOnLinux.png "VirtualMonitor On Linux")
 
 If you look into Dummy Driver interface, you will found it has only few codes and very easy to understand. The purpose of Dummy Driver interface is: Provide a skeleton to show how to comunicate with user mode daemon. So if you want to develop a VirtualMonitor driver for Linux or other platform, then you can focus on the driver side, once your driver works, you can integrate your driver to VirtualMonitor based on Dummy Driver interface.
 
