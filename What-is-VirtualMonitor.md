@@ -1,4 +1,5 @@
 VirtualMonitor is a cross-platform opensource software, it allows you to use compute, tablet, smartphone as a second monitor for your primary computer. The following snapshot is an example of using IPad as a second monitor. 
+
 ![Ipad As 2nd Monitor](http://virtualmonitor.github.io/images/IpadAs2ndMonitor.png "Ipad As 2nd Monitor")
 
 No extra app needed on your IPad. just run your web browser with HTLM5 support or with Java applet support. So it can be used to support many devices easily.
